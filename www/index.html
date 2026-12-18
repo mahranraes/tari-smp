@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Seni Tari Guru SMP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b4236c"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#faf5f8;--c:#fff;--t:#1f1530;--m:#6b5f7a;--p:#b4236c;--s:#3b1a4a;--y:#fbbf24;--b:#eadbe5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1222;--c:#271a33;--t:#ece4f2;--m:#a99bb8;--b:#44345a;color-scheme:dark}}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100%}
+aside{background:var(--s);color:#d8c9e3;padding:12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto}
+aside a{padding:9px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}aside a:hover{background:#ffffff14}aside a.on{background:var(--p);color:#fff}
+.br{display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:10px;font-weight:700}.br img{width:38px;height:38px;border-radius:10px}
+main{padding:18px;min-width:0;max-width:980px}h2{margin:0 0 12px}h3{margin:16px 0 8px}
+.hero{background:linear-gradient(120deg,var(--s),var(--p));color:#fff;padding:20px;border-radius:16px}.hero h2{margin:0}.hero p{margin:4px 0 0;opacity:.9}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}.c{border-radius:12px;padding:12px;color:#fff}.c b{display:block;font-size:26px}
+.c0{background:#7a3db8}.c1{background:#c2185b}.c2{background:#1f9d55}.c3{background:#d97706}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.tiles a{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;cursor:pointer;text-align:center;font-weight:600}.tiles span{display:block;font-size:28px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px}
+label{display:block;font-size:12px;color:var(--m)}input,select,textarea{width:100%;box-sizing:border-box;margin-top:3px;padding:9px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:8px;padding:8px 12px}button.pb{background:var(--p);color:#fff;border-color:var(--p)}button.dg{color:#c0262d}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}.li small{color:var(--m)}.li .ok{color:#1f9d55;font-weight:700}
+.doc{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;overflow-wrap:anywhere}.doc h1{font-size:22px;color:var(--p)}.doc h2{font-size:18px}.doc h3{font-size:16px;color:var(--p)}.doc img{max-width:100%;height:auto;border-radius:10px}
+.tw{overflow-x:auto;margin:8px 0}.doc table{border-collapse:collapse;min-width:100%}.doc th,.doc td{border:1px solid var(--b);padding:6px 8px;vertical-align:top;font-size:13px;text-align:left}.doc th{background:#b4236c18}
+.gt{color:var(--p);font-weight:700;margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.sk{display:flex;gap:4px}.sk button{padding:6px 10px}.sk button.on{background:var(--p);color:#fff;border-color:var(--p)}
+#foot{text-align:center;color:var(--m);font-size:12px;padding:10px}
+@media(max-width:760px){#app{grid-template-columns:1fr}aside{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:8px;z-index:5;top:0}aside .br{display:none}main{padding:12px}}
+@media print{aside,#foot,.np{display:none!important}#app{display:block}.doc,.card{border:0}}
+</style></head><body><div id="app"><aside></aside><main></main></div><div id="foot">Seni Tari Guru SMP • Fase D • 2027/2028</div>
+<script src="android-shim.js"></script><script src="master-data.js"></script>
+<script>
+const $=s=>document.querySelector(s),K='seni-tari-guru-v1',KK=K,ICON='icons/icon-192.png';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={profil:{nama:'',sekolah:''},jurnal:[],murid:[],nilai:{},ajar:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const simpan=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Penyimpanan penuh atau diblokir.')}};
+const P={},NAV=[['home','🏠 Beranda'],['materi','📘 Panduan & Materi'],['modul','🩰 45 Modul Ajar'],['atlas','🎨 Atlas Visual'],['jurnal','📓 Jurnal Mengajar'],['nilai','📝 Penilaian Murid'],['cadangan','💾 Cadangan Data'],['kunci','🔒 Keamanan PIN']];
+let cur='home',arg=null,kls='VII',q='';
+function go(p,a,rep){cur=p;arg=a==null?null:a;if(!rep&&p!=='kunci')try{history.pushState({p,a:arg},'')}catch(e){}render();scrollTo(0,0)}
+addEventListener('popstate',e=>{const s=e.state;cur=s?s.p:'home';arg=s?s.a:null;render()});
+function render(){
+ $('aside').innerHTML='<div class="br"><img src="icons/icon-192.png" alt="">Seni Tari Guru</div>'+NAV.map(([k,t])=>`<a class="${k==cur?'on':''}" onclick="go('${k}')">${t}</a>`).join('');
+ $('main').innerHTML=(P[cur]||P.home)();bind()}
+const bab=i=>MD.bab.find(b=>b.i==i),mod=i=>MD.mod.find(m=>m.i==i);
+const baca=h=>`<div class="doc">${h}</div>`;
+const back=(p,t)=>`<p class="np"><button onclick="history.back()">← Kembali</button> <button onclick="window.print()">🖨 Cetak / PDF</button></p>`;
+P.home=()=>{const n=Object.keys(S.ajar).filter(k=>S.ajar[k]).length;
+ return `<div class="hero"><h2>Seni Tari SMP — Fase D</h2><p>Ensiklopedia RPM • Kelas VII–IX • Tahun ajaran 2027/2028${S.profil.nama?'<br>'+esc(S.profil.nama)+(S.profil.sekolah?' — '+esc(S.profil.sekolah):''):''}</p></div>
+ <div class="st"><div class="c c0"><b>45</b>Modul ajar</div><div class="c c1"><b>${n}</b>Modul diajarkan</div><div class="c c2"><b>${S.jurnal.length}</b>Catatan jurnal</div><div class="c c3"><b>${S.murid.length}</b>Murid</div></div>
+ <div class="tiles">${NAV.slice(1).map(([k,t])=>`<a onclick="go('${k}')"><span>${t.split(' ')[0]}</span>${t.slice(t.indexOf(' ')+1)}</a>`).join('')}</div>
+ <h3>Profil guru</h3><div class="card"><div class="g"><label>Nama guru<input id="pn" value="${esc(S.profil.nama)}"></label><label>Satuan pendidikan<input id="ps" value="${esc(S.profil.sekolah)}"></label></div><button class="pb" onclick="S.profil={nama:pn.value,sekolah:ps.value};simpan();render()">Simpan profil</button></div>`};
+P.materi=()=>{
+ if(arg)return back()+baca(bab(arg).h);
+ const gs=[...new Set(MD.bab.filter(b=>b.g!='Atlas Visual').map(b=>b.g))];
+ return `<h2>Panduan & Materi</h2><div class="card np"><input id="cr" placeholder="Cari kata di seluruh dokumen…" value="${esc(q)}" oninput="q=this.value;cari()"><div id="hs"></div></div><div id="dl">`+
+ gs.map(g=>`<div class="gt">${esc(g)}</div>`+MD.bab.filter(b=>b.g==g).map(b=>`<div class="li" onclick="go('materi','${b.i}')"><span>${esc(b.t)}</span>›</div>`).join('')).join('')+'</div>'};
+function cari(){const t=q.trim().toLowerCase(),h=$('#hs');if(!h)return;if(t.length<3){h.innerHTML='';return}
+ const r=[];MD.bab.forEach(b=>{const x=b.h.replace(/<[^>]+>/g,' ');const i=x.toLowerCase().indexOf(t);if(i>=0)r.push(['materi',b.i,b.t,x.slice(Math.max(0,i-40),i+90)])});
+ MD.mod.forEach(m=>{const x=m.h.replace(/<[^>]+>/g,' ');const i=x.toLowerCase().indexOf(t);if(i>=0)r.push(['modul',m.i,'Modul '+m.i+'. '+m.t,x.slice(Math.max(0,i-40),i+90)])});
+ h.innerHTML=r.slice(0,20).map(([p,i,t,s])=>`<div class="li" onclick="go('${p}','${i}')"><span><b>${esc(t)}</b><br><small>…${esc(s)}…</small></span></div>`).join('')||'<p><small>Tidak ditemukan.</small></p>'}
+P.atlas=()=>{const b=MD.bab.filter(b=>b.g=='Atlas Visual');return arg?back()+baca(bab(arg).h):`<h2>Atlas Visual Berwarna</h2>`+b.map(x=>`<div class="li" onclick="go('atlas','${x.i}')"><span>${esc(x.t)}</span>›</div>`).join('')+`<p><small>Ilustrasi digunakan sebagai bahan pengamatan; perhatikan catatan validitas budaya di dokumen.</small></p>`};
+P.modul=()=>{
+ if(arg){const m=mod(arg),d=!!S.ajar[arg];return `<p class="np"><button onclick="history.back()">← Kembali</button> <button class="${d?'pb':''}" onclick="S.ajar['${arg}']=${!d};simpan();render()">${d?'✓ Sudah diajarkan':'Tandai sudah diajarkan'}</button> <button onclick="window.print()">🖨 Cetak / PDF</button></p>`+baca(m.h)}
+ const t=q.trim().toLowerCase();
+ return `<h2>45 Modul Ajar</h2><div class="chips np">${['VII','VIII','IX'].map(k=>`<button class="${k==kls?'on':''}" onclick="kls='${k}';render()">Kelas ${k}</button>`).join('')}</div><input class="np" placeholder="Cari judul modul…" value="${esc(q)}" oninput="q=this.value;render();this.focus()" style="margin-bottom:10px">`+
+ MD.mod.filter(m=>m.k==kls&&(!t||m.t.toLowerCase().includes(t))).map(m=>`<div class="li" onclick="go('modul','${m.i}')"><span><b>Modul ${m.i}.</b> ${esc(m.t)}</span><span class="ok">${S.ajar[m.i]?'✓':'›'}</span></div>`).join('')};
+P.jurnal=()=>{const mo=MD.mod.map(m=>`<option value="${m.i}">Modul ${m.i} — ${esc(m.t)}</option>`).join('');
+ return `<h2>Jurnal Mengajar</h2><div class="card np"><div class="g"><label>Tanggal<input type="date" id="jt" value="${new Date().toISOString().slice(0,10)}"></label><label>Kelas<select id="jk"><option>VII</option><option>VIII</option><option>IX</option></select></label><label>Modul<select id="jm"><option value="">—</option>${mo}</select></label></div>
+ <label>Kegiatan & capaian<textarea id="jg" rows="3"></textarea></label><label>Refleksi / tindak lanjut<textarea id="jr" rows="2"></textarea></label><p><button class="pb" onclick="jt_()">Simpan catatan</button></p></div>`+
+ (S.jurnal.length?S.jurnal.map((j,i)=>`<div class="card"><b>${esc(j.t)} • Kelas ${esc(j.k)}${j.m?' • Modul '+esc(j.m):''}</b><p>${esc(j.g)}</p>${j.r?`<p><small>Refleksi: ${esc(j.r)}</small></p>`:''}<button class="dg np" onclick="if(confirm('Hapus catatan?')){S.jurnal.splice(${i},1);simpan();render()}">Hapus</button></div>`).join(''):'<p><small>Belum ada catatan.</small></p>')};
+function jt_(){if(!jg.value.trim())return alert('Isi kegiatan dulu.');S.jurnal.unshift({t:jt.value,k:jk.value,m:jm.value,g:jg.value,r:jr.value});simpan();render()}
+let nk='VII',nm='01';
+P.nilai=()=>{const ms=S.murid.filter(x=>x.k==nk);const sc=S.nilai;
+ return `<h2>Penilaian Murid</h2><div class="card np"><div class="g"><label>Nama murid<input id="mn"></label><label>Kelas<select id="mk"><option>VII</option><option>VIII</option><option>IX</option></select></label></div><button class="pb" onclick="mtam()">Tambah murid</button></div>
+ <div class="chips np">${['VII','VIII','IX'].map(k=>`<button class="${k==nk?'on':''}" onclick="nk='${k}';nm=MD.mod.find(m=>m.k=='${k}').i;render()">Kelas ${k}</button>`).join('')}</div>
+ <label class="np">Modul<select onchange="nm=this.value;render()">${MD.mod.filter(m=>m.k==nk).map(m=>`<option value="${m.i}" ${m.i==nm?'selected':''}>Modul ${m.i} — ${esc(m.t)}</option>`).join('')}</select></label>
+ <p><small>Skor rubrik: 1 Belum tampak • 2 Mulai tampak • 3 Berkembang • 4 Mahir. Isi berdasarkan bukti individual.</small></p>`+
+ (ms.length?ms.map(x=>{const v=(sc[x.id]||{})[nm]||0;const all=Object.values(sc[x.id]||{}).filter(Boolean);const rt=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1):'–';
+ return `<div class="li" style="cursor:default"><span><b>${esc(x.n)}</b><br><small>Rerata semua modul: ${rt}</small></span><span class="sk">${[1,2,3,4].map(n=>`<button class="${v==n?'on':''}" onclick="sk_('${x.id}',${n})">${n}</button>`).join('')}<button class="dg" onclick="mh('${x.id}')">✕</button></span></div>`}).join(''):'<p><small>Belum ada murid di kelas ini.</small></p>')};
+function mtam(){if(!mn.value.trim())return;S.murid.push({id:'m'+Date.now()+Math.random().toString(36).slice(2,5),n:mn.value.trim(),k:mk.value});simpan();nk=mk.value;render()}
+function sk_(id,n){S.nilai[id]=S.nilai[id]||{};S.nilai[id][nm]=S.nilai[id][nm]==n?0:n;simpan();render()}
+function mh(id){if(!confirm('Hapus murid beserta nilainya?'))return;S.murid=S.murid.filter(x=>x.id!=id);delete S.nilai[id];simpan();render()}
+P.cadangan=()=>`<h2>Cadangan Data</h2><div class="card"><p>Simpan profil, jurnal, murid, nilai, dan penanda modul ke file.</p><button class="pb" onclick="unduh()">⬇ Unduh cadangan</button></div><div class="card"><p>Pulihkan dari file cadangan (data saat ini akan diganti).</p><input type="file" accept=".json" onchange="pulih(this.files[0])"></div>`;
+function unduh(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='cadangan-seni-tari-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove()}
+function pulih(f){if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||typeof o!='object'||!Array.isArray(o.jurnal))throw 0;if(!confirm('Ganti semua data dengan cadangan ini?'))return;S=Object.assign({profil:{},jurnal:[],murid:[],nilai:{},ajar:{}},o);simpan();go('home')}catch(e){alert('File cadangan tidak valid.')}})}
+function bind(){if(cur=='materi'&&!arg&&q)cari()}
+history.replaceState({p:'home',a:null},'');render();
+if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
+</script><script src="kunci.js"></script></body></html>
